@@ -70,7 +70,7 @@ You need Xcode and git:
 ```bash
 ./build-xcframework.sh
 build/StockfishEmbedded/Scripts/download-nnue.sh   # the net, for the tests (113 MB)
-swift test
+swift test --manifest-cache none
 ```
 
 A build takes about 45 s. Without the net, the engine test is skipped.
