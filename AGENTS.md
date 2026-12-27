@@ -10,7 +10,12 @@ doesn't repeat them.
 - **Advise before applying** anything non-trivial (new dependencies, a different build,
   structural changes): lay out the options and a recommendation, then wait for a
   go-ahead.
-- **Let the owner test before committing.** Don't commit until they say so.
+- **Nothing reaches main without the owner's test or approval.** Work on a branch and, with
+  their go-ahead, open a PR that says what was tested. A separate agent reviews every code
+  change before it's merged, and the PR records the outcome; changes to text only don't
+  need it. Record the owner's yes on the PR, then squash-merge.
+- **Release commits are the exception:** they're made on main, and stay local until the
+  owner approves the push.
 - **Releases and pushes need a go-ahead.** A release is public the moment it's created,
   and apps download it.
 - **Record settled decisions here**, as the current state, not as a history of changes.
@@ -53,7 +58,7 @@ doesn't repeat them.
 1. Set `upstream_version` and `upstream_commit` in `build-xcframework.sh` (the commit the
    release's tag points to).
 2. `./build-xcframework.sh`, `build/StockfishEmbedded/Scripts/download-nnue.sh`,
-   `swift test`.
+   `swift test --manifest-cache none`.
 3. Add the release's row to the README's table, with the net their `Docs/Provenance.md`
    names.
 4. Release as below, with a new minor version.
@@ -69,8 +74,9 @@ doesn't repeat them.
 
 ## Gotchas
 
-- **SwiftPM caches the manifest:** after creating or deleting `build/`, touch
-  `Package.swift` (or reset package caches in Xcode) before the switch between the local
-  build and the release takes effect.
+- **SwiftPM caches the manifest:** after creating or deleting `build/`, run
+  `swift test --manifest-cache none` (or reset package caches in Xcode), or it may still
+  use the other one of the local build and the release. Touching `Package.swift` isn't
+  enough.
 - **The engine is one per process** (StockfishEmbedded's rule), so the tests are
   serialized and start it once.
