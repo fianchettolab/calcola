@@ -58,7 +58,7 @@ doesn't repeat them.
 1. Set `upstream_version` and `upstream_commit` in `build-xcframework.sh` (the commit the
    release's tag points to).
 2. `./build-xcframework.sh`, `build/StockfishEmbedded/Scripts/download-nnue.sh`,
-   `swift test`.
+   `swift test --manifest-cache none`.
 3. Add the release's row to the README's table, with the net their `Docs/Provenance.md`
    names.
 4. Release as below, with a new minor version.
