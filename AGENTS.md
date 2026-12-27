@@ -10,7 +10,12 @@ doesn't repeat them.
 - **Advise before applying** anything non-trivial (new dependencies, a different build,
   structural changes): lay out the options and a recommendation, then wait for a
   go-ahead.
-- **Let the owner test before committing.** Don't commit until they say so.
+- **Nothing reaches main without the owner's test or approval.** Work on a branch and, with
+  their go-ahead, open a PR that says what was tested. A separate agent reviews every code
+  change before it's merged, and the PR records the outcome; changes to text only don't
+  need it. Record the owner's yes on the PR, then squash-merge.
+- **Release commits are the exception:** they're made on main, and stay local until the
+  owner approves the push.
 - **Releases and pushes need a go-ahead.** A release is public the moment it's created,
   and apps download it.
 - **Record settled decisions here**, as the current state, not as a history of changes.
