@@ -74,8 +74,9 @@ doesn't repeat them.
 
 ## Gotchas
 
-- **SwiftPM caches the manifest:** after creating or deleting `build/`, touch
-  `Package.swift` (or reset package caches in Xcode) before the switch between the local
-  build and the release takes effect.
+- **SwiftPM caches the manifest:** after creating or deleting `build/`, run
+  `swift test --manifest-cache none` (or reset package caches in Xcode), or it may still
+  use the other one of the local build and the release. Touching `Package.swift` isn't
+  enough.
 - **The engine is one per process** (StockfishEmbedded's rule), so the tests are
   serialized and start it once.

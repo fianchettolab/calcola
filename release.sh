@@ -17,9 +17,10 @@ fi
 
 CALCOLA_VERSION="$version" ./build-xcframework.sh
 # A release is never untested: the tests need the net, which their script downloads
-# (or reuses) and checks.
+# (or reuses) and checks. Without the manifest cache, SwiftPM tests this build and never the
+# last release (see AGENTS.md, Gotchas).
 build/StockfishEmbedded/Scripts/download-nnue.sh
-swift test
+swift test --manifest-cache none
 
 zip="build/SFEngine.xcframework.zip"
 rm -f "$zip"
